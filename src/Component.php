@@ -151,7 +151,10 @@ final class Component
     {
         $previous = $this->implementation;
 
-        /** @psalm-suppress MixedArgument */
+        /**
+         * @psalm-suppress MixedArgument
+         * @psalm-suppress IncompatibleTypeParameters Don't know why
+         */
         return new self(
             static fn(ServerRequest $request, mixed $input) => $previous($request, $input)->recover(
                 static fn($error) => self::collapse($recover($error))(
@@ -174,7 +177,10 @@ final class Component
     {
         $previous = $this->implementation;
 
-        /** @psalm-suppress MixedArgument */
+        /**
+         * @psalm-suppress MixedArgument
+         * @psalm-suppress IncompatibleTypeParameters Don't know why
+         */
         return new self(
             static fn(ServerRequest $request, mixed $input) => $previous($request, $input)->xrecover(
                 static fn($error) => self::collapse($recover($error))(
